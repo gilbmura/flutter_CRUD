@@ -4,7 +4,10 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../services/todo_service.dart';
 
 class TodoList extends StatefulWidget {
-  const TodoList({super.key});
+  final bool isDark;
+  final ValueChanged<bool> onThemeChanged;
+
+  const TodoList({super.key, this.isDark = false, required this.onThemeChanged});
 
   @override
   State<TodoList> createState() => TodoListState();
@@ -114,6 +117,17 @@ class TodoListState extends State<TodoList> {
       appBar: AppBar(
         title: Text('Firestore Todo App'),
         actions: [
+          Row(
+            children: [
+              Icon(Icons.brightness_6),
+              Switch(
+                value: widget.isDark,
+                onChanged: (val) {
+                  widget.onThemeChanged(val);
+                },
+              ),
+            ],
+          ),
           IconButton(
             icon: Icon(Icons.delete_sweep),
             onPressed: _deleteCompletedTodos,
